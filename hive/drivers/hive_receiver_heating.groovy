@@ -5,7 +5,7 @@
  */
 
 
-@Field String driverVersion = "v1.02 (28th April 2026)"
+@Field String driverVersion = "v1.03 (22nd December 2026)"
 @Field boolean debugMode = false
 
 #include BirdsLikeWires.library
@@ -35,6 +35,9 @@ metadata {
 
 		attribute "overrideMinutes", "number"
 		attribute "healthStatus", "enum", ["offline", "online"]
+
+		// Not a standard Hubitat command, but homebridge-hubitat-tonesto7 sends it when it believes the mode is off.
+		command "setThermostatSetpoint", [[name: "Temperature*", type: "NUMBER", description: "Treated as the heating setpoint"]]
 
 		if (debugMode) {
 			command "testCommand"
@@ -154,6 +157,14 @@ void heat() {
 void setHeatingSetpoint(BigDecimal temperature) {
 
 	getParent().setHeatingSetpoint(receiverEndpoint, temperature)
+
+}
+
+
+void setThermostatSetpoint(temperature) {
+	// Being a heat-only system the thermostat setpoint can only ever be the heating setpoint.
+
+	setHeatingSetpoint(new BigDecimal(temperature.toString()))
 
 }
 
