@@ -5,7 +5,7 @@
  */
 
 
-@Field String driverVersion = "v1.02 (4th April 2026)"
+@Field String driverVersion = "v1.03 (30th December 2026)"
 @Field boolean debugMode = false
 
 #include BirdsLikeWires.library
@@ -356,7 +356,9 @@ void parse(String description) {
 
 		if ("${descriptionMap.endpoint}" == "06") {
 
-			child = fetchChild("BirdsLikeWires","Hive Receiver Water","${descriptionMap.endpoint}")
+			// Hot water. There's no child driver for this yet, so fetchChild() would fail.
+			logging("${device} : Hot water (endpoint 06) is not supported yet. Ignoring: $descriptionMap", "debug")
+			return
 
 		} else {
 

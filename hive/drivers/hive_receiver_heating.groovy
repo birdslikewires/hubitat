@@ -5,7 +5,7 @@
  */
 
 
-@Field String driverVersion = "v1.03 (22nd December 2026)"
+@Field String driverVersion = "v1.04 (30th December 2026)"
 @Field boolean debugMode = false
 
 #include BirdsLikeWires.library
@@ -70,7 +70,15 @@ void configureSpecifics() {
 	// Called by general configure() method
 
 	device.name = "${getParent().device.name} Heating"
-	device.label = "${getParent().device.label} (Heating)"
+
+	// Follow the parent's label (or name, if it has no label) until the user sets their own.
+	String autoLabel = "${getParent().device.displayName} (Heating)"
+	String initialLabel = device.deviceNetworkId.split("-").last()		// fetchChild() labels new children with their endpoint.
+	if (!device.label || device.label in [initialLabel, "null (Heating)", autoLabel, getDataValue("autoLabel")]) {
+		device.label = autoLabel
+		updateDataValue("autoLabel", autoLabel)
+	}
+
 	refresh()
 
 	// Set expected modes and values.
